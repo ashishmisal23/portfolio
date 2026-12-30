@@ -69,7 +69,7 @@ const About = () => {
             transition={{ duration: 0.5, delay: 0.4 }}
             className="rounded-3xl border border-border bg-card p-8 shadow-sm"
           >
-            <p className="text-base leading-8 text-muted-foreground md:text-lg">{summary}</p>
+            <p className="text-base leading-8 text-muted-foreground md:text-lg">{summary} Beyond software engineering, I contribute to the developer community through technical content, educational resources, and knowledge sharing. My journey includes a historical #1 Favikon ranking among JavaScript creators in India and a Topmate Q1 Game Changer feature on the Times Square Billboard in New York City in 2025.</p>
           </motion.div>
         </motion.div>
       </div>

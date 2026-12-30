@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
-import { personalInfo } from "@/data/portfolioData";
+import { brandStatement, personalInfo } from "@/data/portfolioData";
 import { Button } from "@/components/ui/button";
 import headshot from "@/assets/headshot-optimized.jpg";
 
@@ -37,6 +37,8 @@ const Hero = () => {
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 md:text-lg">
               {personalInfo.tagline}
             </p>
+            <p className="mt-4 text-sm font-semibold tracking-wide text-primary">{brandStatement}</p>
+            <p className="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-slate-400">Full-Stack Development · AI-Powered Engineering · Developer Communities</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-slate-300">
               <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-2">

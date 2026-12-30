@@ -9,7 +9,8 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/ashishmisal/",
   github: "https://github.com/ashishmisal23",
   twitter: "https://x.com/theRealAshish",
-  instagram: "https://instagram.com/ashu.misal_",
+  instagram: "https://www.instagram.com/ashish_misal_codes/",
+  website: "https://portfolio-ashishmisal.vercel.app/",
   resume: "/Ashish_Misal_Full_Stack_2_Year_Resume.pdf",
 };
 
@@ -107,26 +108,127 @@ export const certifications = [
   "Oracle 11g — Naresh IT, Hyderabad",
 ];
 
-export const achievements = [
+export interface Achievement {
+  id: string;
+  title: string;
+  organization: string;
+  category: string;
+  description: string;
+  highlights: string[];
+  url: string;
+  ctaLabel: string;
+  featured: boolean;
+  recognition?: string;
+  date?: string;
+  location?: string;
+  image?: string;
+  publicationDate?: string;
+}
+
+export const achievements: Achievement[] = [
   {
-    title: "2 Years of Experience",
-    description:
-      "Experience developing web applications, mobile applications, and backend services.",
+    id: "times-square-topmate-2025",
+    title: "Featured on Times Square Billboard, New York City",
+    organization: "Topmate",
+    category: "International Recognition",
+    recognition: "Topmate Q1 Game Changer 2025",
+    date: "2025-04-09",
+    location: "Times Square, New York City, USA",
+    description: "Featured on the Times Square Billboard as one of Topmate's Q1 Game Changers, recognizing my journey in mentorship, knowledge sharing, and developer guidance.",
+    highlights: ["Times Square Billboard Feature", "Topmate Q1 Game Changer 2025", "International Recognition"],
+    url: "https://www.linkedin.com/posts/ashishmisal_timessquare-topmate-mentorship-activity-7320280241132740608-E9BK/",
+    ctaLabel: "View Times Square Achievement",
+    featured: true,
   },
   {
-    title: "25+ RESTful APIs",
-    description:
-      "Developed and integrated APIs for authentication, user management, payments, notifications, and core business workflows.",
+    id: "favikon-javascript-rank-1",
+    title: "Ranked #1 JavaScript Creator in India",
+    organization: "Favikon",
+    category: "Creator Recognition",
+    recognition: "#1 JavaScript Creator in India · #115 in India's Top 200 LinkedIn Creators",
+    description: "Recognized by Favikon as the #1 JavaScript Creator in India while securing the #115 position in India's Top 200 LinkedIn Creators list.",
+    highlights: ["#1 JavaScript Creator in India", "#115 in India's Top 200 LinkedIn Creators", "Recognized by Favikon"],
+    url: "https://www.linkedin.com/posts/ashishmisal_favikon-linkedincreators-favikon-activity-7274985044530601984-Yg2Y/",
+    ctaLabel: "View Achievement on LinkedIn",
+    featured: true,
   },
   {
-    title: "10,000+ Users",
-    description:
-      "Contributed to backend services for the Ejobify job portal and e-learning platform supporting 10,000+ users.",
+    id: "favikon-top-97",
+    title: "Ranked #97 in India's Top 200 LinkedIn Creators",
+    organization: "Favikon",
+    category: "Creator Recognition",
+    recognition: "#97 overall · #2 JavaScript Creators in India",
+    description: "Recognized by Favikon among India's Top 200 LinkedIn Creators, ranking #97 overall and #2 among JavaScript creators in India.",
+    highlights: ["Top 100 LinkedIn Creators in India", "#2 JavaScript Creator in India", "Recognized by Favikon"],
+    url: "https://www.linkedin.com/posts/ashishmisal_linkedincreators-javascript-toplinkedincreators-activity-7318459763804004352-JsOE/",
+    ctaLabel: "View Achievement on LinkedIn",
+    featured: true,
+  },
+];
+
+export const professionalMetrics = [
+  { title: "2+ Years", label: "Professional Experience", description: "Experience developing web applications, mobile applications, and backend services." },
+  { title: "25+", label: "RESTful APIs", description: "Developed and integrated APIs supporting authentication, user management, payments, notifications, and core business workflows." },
+  { title: "10,000+", label: "Platform Users Supported", description: "Contributed to backend services for the Ejobify job portal and e-learning platform supporting 10,000+ users." },
+];
+
+export const engineeringStrength = {
+  title: "Full-Stack Development",
+  description: "Hands-on experience across frontend, mobile, backend, databases, authentication, payments, and real-time systems.",
+};
+
+export interface LearningResource {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  platform: "Topmate";
+  url: string;
+  coverImage?: string;
+  thumbnail?: string;
+  topics?: string[];
+  learningOutcomes?: string[];
+  rating?: number;
+  reviewCount?: number;
+  ctaLabel: string;
+  featured?: boolean;
+}
+
+export const learningResources: LearningResource[] = [
+  {
+    id: "ai-agents-full-stack",
+    title: "AI Agents for Full-Stack Developers - From Prompt Engineering to Production",
+    description: "A practical resource for full-stack developers covering AI agents, prompt and context engineering, MCP, RAG, agentic workflows, and production-ready AI development.",
+    category: "Artificial Intelligence",
+    platform: "Topmate",
+    url: "https://topmate.io/ashishmisal/2483511",
+    topics: ["AI agents", "Prompt engineering", "Context engineering", "MCP", "RAG"],
+    ctaLabel: "Get Access",
+    featured: true,
   },
   {
-    title: "Full-Stack Development",
-    description:
-      "Hands-on experience across frontend, mobile, backend, databases, authentication, payments, and real-time systems.",
+    id: "dsa-ultimate-guide",
+    title: "DSA Ultimate Guide",
+    description: "A structured resource with a 30-day roadmap, DSA master guide, cheat sheet, and 50 selected coding problems to build fundamentals and problem-solving patterns.",
+    category: "Data Structures & Algorithms",
+    platform: "Topmate",
+    url: "https://topmate.io/ashishmisal/2261999",
+    topics: ["30-day roadmap", "DSA fundamentals", "Problem-solving patterns", "50 coding problems"],
+    ctaLabel: "Explore DSA Handbook",
+    featured: true,
+  },
+  {
+    id: "complete-mern-stack-handbook",
+    title: "Complete MERN Stack Handbook",
+    description: "A step-by-step MERN resource with interview Q&As, frontend machine-coding solutions, code snippets, system design patterns, and project ideas.",
+    category: "Full-Stack Development",
+    platform: "Topmate",
+    url: "https://topmate.io/ashishmisal/1525768",
+    topics: ["JavaScript", "React", "Node.js", "Express", "MongoDB", "System design"],
+    rating: 4.8,
+    reviewCount: 10,
+    ctaLabel: "Explore MERN Stack Handbook",
+    featured: true,
   },
 ];
 
@@ -286,7 +388,75 @@ export const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Achievements", href: "#achievements" },
+  { label: "Community", href: "#community" },
+  { label: "LinkedIn", href: "#linkedin" },
   { label: "Resources", href: "#resources" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
+];
+
+export const brandStatement = "Building Software. Sharing Knowledge. Growing Together.";
+
+export const newsletter = {
+  name: "The AI-Powered Developer",
+  tagline: "Full-Stack Engineering, AI Agents & Career Growth.",
+  url: "https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7543923009502253058",
+};
+
+export const communities = [
+  {
+    name: "Off Campus Jobs",
+    platform: "LinkedIn community",
+    description: "Job opportunities, walk-ins, and career resources for freshers and experienced professionals.",
+    url: "https://www.linkedin.com/company/off-campus-jobs/",
+    metric: "10,383 followers",
+    verified: "Public LinkedIn page · 2026-12-30",
+    icon: "linkedin",
+  },
+  {
+    name: "Software Devs 👨‍💻",
+    platform: "WhatsApp channel",
+    description: "A channel for sharing developer resources and connecting with the software development community.",
+    url: "https://whatsapp.com/channel/0029VasCWHy6GcG8NAVVpj2j",
+    metric: "9.5K followers",
+    verified: "Public WhatsApp channel · 2026-12-30",
+    icon: "message",
+  },
+  {
+    name: "SOFTWARE DEV & JOBS",
+    platform: "Telegram channel",
+    description: "A hub for developers, tech enthusiasts, and IT professionals to learn and grow.",
+    url: "https://t.me/software_dev_Ashish",
+    metric: "3,571 subscribers",
+    verified: "Public Telegram preview · 2026-12-30",
+    icon: "send",
+  },
+];
+
+export const milestones = [
+  {
+    title: "Ranked #1 JavaScript Creator in India",
+    category: "Creator Recognition",
+    description: "Recognized by Favikon as the #1 JavaScript Creator in India and ranked #115 in India's Top 200 LinkedIn Creators list.",
+    url: "https://www.linkedin.com/posts/ashishmisal_favikon-linkedincreators-favikon-activity-7274985044530601984-Yg2Y/",
+  },
+  {
+    title: "Featured on Times Square Billboard",
+    category: "International Recognition",
+    date: "2025-04-09",
+    description: "Featured on the Times Square Billboard in New York City on April 9, 2025, as one of Topmate's Q1 Game Changers.",
+    url: "https://www.linkedin.com/posts/ashishmisal_timessquare-topmate-mentorship-activity-7320280241132740608-E9BK/",
+  },
+  {
+    title: "Ranked #97 in India's Top 200 LinkedIn Creators",
+    category: "Creator Recognition",
+    description: "Recognized by Favikon with the #97 position in India's Top 200 LinkedIn Creators list and ranked #2 among JavaScript creators in India.",
+    url: "https://www.linkedin.com/posts/ashishmisal_linkedincreators-javascript-toplinkedincreators-activity-7318459763804004352-JsOE/",
+  },
+  {
+    title: "The AI-Powered Developer",
+    category: "Technical Content",
+    description: "Started a LinkedIn newsletter focused on full-stack engineering, AI agents, and career growth.",
+    url: newsletter.url,
+  },
 ];

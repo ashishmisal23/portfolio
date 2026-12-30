@@ -1,120 +1,40 @@
-# Ashish Misal – Personal Portfolio
+# Ashish Misal — Portfolio
 
-**React | TypeScript | Vite | Tailwind CSS**
+Personal portfolio built with React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, and Lucide icons. The single-page homepage presents professional experience, skills, projects, education, contact details, LinkedIn presence, learning resources, milestones, and developer communities.
 
-This is my personal portfolio project built using React (with TypeScript) and Vite.
-It showcases my skills, experience, projects, and contact information.
-
----
-
-## Live Demo
-
-**LIVE URL:** `https://YOUR_DEPLOYED_LINK`
-*(Add your deployed portfolio URL here)*
-
----
-
-## Project Overview
-
-This portfolio website highlights:
-
-* About Me (who I am and what I do)
-* My Skills and Tech Stack
-* Projects I’ve built
-* Contact section to reach out
-
-It is designed to be modern, responsive, and fast using Vite + React.
-
----
-
-## Features
-
-* Built with **React** and **TypeScript**
-* Powered by **Vite** (fast dev tooling)
-* Styled with **Tailwind CSS**
-* Clean, minimal and professional layout
-* Responsive on desktop and mobile
-
----
-
-## Tech Stack
-
-This project uses:
-
-* React
-* TypeScript
-* Vite
-* Tailwind CSS
-* Optional UI libraries (if included)
-
----
-
-## Getting Started (Local Development)
-
-To run the project locally:
+## Local development and production build
 
 ```bash
-# Clone the repository
-git clone https://github.com/ashishmisal23/portfolio.git
-
-# Navigate to project directory
-cd portfolio
-
-# Install dependencies
 npm install
-
-# Run development server
 npm run dev
-```
-
-Open in browser:
-
-```
-http://localhost:5173
-```
-
----
-
-## Production (Build)
-
-To generate a production build:
-
-```bash
+npm run lint
 npm run build
-```
-
-Preview production build locally:
-
-```bash
 npm run preview
 ```
 
----
+The production site is hosted at <https://portfolio-ashishmisal.vercel.app/>. No environment variables are currently required. Keep the existing Vercel deployment configuration and deploy through the existing workflow.
 
-## Contributing
+## Content management
 
-Contributions are welcome.
-To contribute:
+Most portfolio content lives in `src/data/portfolioData.ts`. Update professional information, projects, experience, education, certifications, articles, communities, newsletter, milestones, achievement recognitions, professional metrics, and the three Topmate learning resources there. Components in `src/components` render the data; `src/pages/Index.tsx` controls homepage section order.
 
-* Fork the repository
-* Create a new branch (`git checkout -b feature-name`)
-* Make changes
-* Open a Pull Request
+### Metrics and verification
 
----
+Community figures are stored with their source URL and a human-readable verification note in the `communities` array. Recheck each public platform before updating the value and its verification date. Avoid adding values when they cannot be confirmed. The 500+ learning resource access milestone is an owner-reported historical achievement, not a live count.
 
-## Contact
+### Adding or updating content
 
-Feel free to contact me:
+- Add an achievement or milestone to `milestones` with a category, description, and source URL.
+- Add a community to `communities` with its public name, platform, description, URL, and verified metric. Use an empty metric only when the design is updated to omit it.
+- Update the `newsletter` object for the title, tagline, or subscription URL. Edition counts and article URLs are intentionally omitted until verified.
+- Add verified technical articles or learning resources to `articles`; keep distinct article links rather than inventing edition URLs.
+- Update social URLs in `personalInfo`. The Instagram entry uses the supplied `ashish_misal_codes` account.
+- Keep skill claims aligned with the existing `skills` list and verified professional background.
+- `achievements` drives the three featured historical recognitions; `milestones` drives their compact timeline and the newsletter milestone. Leave ranking dates unset unless an exact date is verified.
+- `learningResources` is the sole configuration for the AI Agents, DSA, and MERN Topmate product cards. Add only direct product links and verified product metadata. Product cover fields are optional; no cover is currently stored locally.
 
-* **Email:** [ashishmisal23@gmail.com](mailto:ashishmisal23@gmail.com)
-* **LinkedIn:** [https://www.linkedin.com/in/ashish-misal](https://www.linkedin.com/in/ashish-misal)
-* **GitHub:** [https://github.com/ashishmisal23](https://github.com/ashishmisal23) ([GitHub][2])
+SEO title, description, canonical URL, social preview tags, and Person/ProfilePage JSON-LD are in `index.html`. Sitemap and crawler access are controlled by `public/robots.txt`; add a sitemap file if one is introduced.
 
----
+## Current verification limits
 
-## License
-
-This project is open source — feel free to use or modify it.
-
----
+The LinkedIn announcements are publicly readable, but their exact publication dates and original achievement images were not exposed in the public view. The Topmate profile verifies the DSA Ultimate Guide and Complete MERN Stack Handbook names and direct URLs; the AI Agents title appears in Topmate marketplace listings and its direct URL is owner-supplied. Product cover images were not added because the source pages did not expose reusable image files in this lookup. Ratings are omitted except the MERN product's public 4.8/10 listing. Newsletter subscriber/edition counts are omitted. The linked learning resource is not reproduced here.
