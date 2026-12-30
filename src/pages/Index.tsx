@@ -9,6 +9,7 @@ import Articles from "@/components/Articles";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { Community, ImpactAndMilestones, LinkedInPresence } from "@/components/BrandPresence";
 
 const Index = () => {
   return (
@@ -19,6 +20,9 @@ const Index = () => {
       <Skills />
       <Experience />
       <Projects />
+      <LinkedInPresence />
+      <ImpactAndMilestones />
+      <Community />
       <Achievements />
       <Articles />
       <Education />
