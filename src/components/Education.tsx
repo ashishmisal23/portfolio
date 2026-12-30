@@ -6,14 +6,14 @@ import { certifications, education } from "@/data/portfolioData";
 
 const Education = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "0px" });
 
   return (
     <section id="education" className="section-padding bg-card/30" ref={ref}>
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.6 }}
         >
           <div className="mb-12 text-center">
@@ -33,7 +33,7 @@ const Education = () => {
                   <motion.div
                     key={edu.institution}
                     initial={{ opacity: 0, x: -20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
+                    animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
                     transition={{ duration: 0.5, delay: index * 0.08 }}
                     className="rounded-2xl border border-border bg-card p-5 shadow-sm"
                   >
@@ -57,7 +57,7 @@ const Education = () => {
 
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
                 transition={{ duration: 0.5, delay: 0.15 }}
                 className="rounded-2xl border border-border bg-card p-5 shadow-sm"
               >
@@ -66,7 +66,7 @@ const Education = () => {
                     <motion.li
                       key={cert}
                       initial={{ opacity: 0, x: 10 }}
-                      animate={isInView ? { opacity: 1, x: 0 } : {}}
+                      animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 10 }}
                       transition={{ duration: 0.3, delay: 0.2 + index * 0.05 }}
                       className="flex items-start gap-3 text-sm text-muted-foreground"
                     >

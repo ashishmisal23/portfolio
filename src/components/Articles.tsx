@@ -1,5 +1,6 @@
 import { ArrowUpRight, BookOpen, Star } from "lucide-react";
 import { learningResources } from "@/data/portfolioData";
+import { StaggerItem } from "@/components/animations/ScrollReveal";
 
 const Articles = () => (
   <section id="resources" className="section-padding">
@@ -11,8 +12,9 @@ const Articles = () => (
         <p className="mx-auto mt-3 max-w-2xl leading-7 text-muted-foreground">Explore practical educational resources designed to help developers strengthen their fundamentals, improve their technical knowledge, and build real-world software development skills.</p>
       </div>
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {learningResources.map((resource) => (
-          <article key={resource.id} className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-transform duration-300 hover:-translate-y-1">
+        {learningResources.map((resource, index) => (
+          <StaggerItem key={resource.id} delay={index * 0.09} className="h-full">
+          <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-transform duration-300 hover:-translate-y-1">
             {resource.coverImage ? <img src={resource.coverImage} alt={`${resource.title} product cover`} loading="lazy" className="aspect-[16/9] w-full object-cover" /> : <div aria-hidden="true" className="flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-primary/15 via-secondary to-card"><BookOpen size={38} className="text-primary/70" /></div>}
             <div className="flex flex-1 flex-col p-6">
               <div className="flex items-center justify-between gap-3"><span className="rounded-full border border-border bg-secondary px-3 py-1 text-[11px] font-medium uppercase tracking-wide">{resource.category}</span><span className="text-xs font-semibold text-muted-foreground">{resource.platform}</span></div>
@@ -23,6 +25,7 @@ const Articles = () => (
               <a href={resource.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center justify-between rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground">{resource.ctaLabel}<ArrowUpRight size={17} /></a>
             </div>
           </article>
+          </StaggerItem>
         ))}
       </div>
       <div className="mt-8 text-center"><a href="https://topmate.io/ashishmisal" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-5 text-sm font-semibold hover:border-primary hover:text-primary">Explore My Topmate Profile <ArrowUpRight size={16} /></a></div>

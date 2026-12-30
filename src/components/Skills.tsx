@@ -16,14 +16,14 @@ const skillCategories = [
 
 const Skills = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "0px" });
 
   return (
     <section id="skills" className="section-padding" ref={ref}>
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.6 }}
         >
           <div className="mb-12 text-center">
@@ -36,7 +36,7 @@ const Skills = () => {
               <motion.div
                 key={category.title}
                 initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 0.5, delay: categoryIndex * 0.08 }}
                 className="rounded-2xl border border-border bg-card p-6 shadow-sm"
               >
@@ -51,7 +51,7 @@ const Skills = () => {
                     <motion.span
                       key={skill}
                       initial={{ opacity: 0, scale: 0.9 }}
-                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                      animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
                       transition={{ duration: 0.3, delay: categoryIndex * 0.08 + skillIndex * 0.04 }}
                       className="rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground"
                     >

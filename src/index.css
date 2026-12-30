@@ -73,6 +73,10 @@
     scroll-behavior: smooth;
   }
 
+  section[id] {
+    scroll-margin-top: 5.75rem;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: "Inter", sans-serif;
@@ -114,6 +118,126 @@
   }
 }
 
+.scroll-progress-track {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 4px;
+  background: hsl(var(--primary) / 0.12);
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: hsl(var(--primary));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.scroll-progress-button {
+  position: fixed;
+  z-index: 45;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  background: hsl(var(--card) / 0.96);
+  color: hsl(var(--foreground));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.94);
+  transition: opacity 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+.scroll-progress-button.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.scroll-progress-button:hover {
+  border-color: hsl(var(--primary));
+}
+
+.scroll-progress-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.scroll-progress-ring-track,
+.scroll-progress-ring-fill {
+  fill: none;
+  stroke-width: 2;
+}
+
+.scroll-progress-ring-track {
+  stroke: hsl(var(--border));
+}
+
+.scroll-progress-ring-fill {
+  stroke: hsl(var(--primary));
+  stroke-linecap: round;
+  stroke-dasharray: 132;
+  transition: stroke-dashoffset 90ms linear;
+}
+
+.scroll-progress-value {
+  position: relative;
+  margin-top: -3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.scroll-progress-value small {
+  font-size: 8px;
+}
+
+.scroll-progress-arrow {
+  position: absolute;
+  bottom: 8px;
+  color: hsl(var(--primary));
+}
+
+.nav-section-link {
+  position: relative;
+}
+
+.nav-section-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.45rem;
+  left: 0;
+  height: 2px;
+  background: hsl(var(--primary));
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.nav-section-link.is-active::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 640px) {
+  .scroll-progress-button {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    width: 46px;
+    height: 46px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -126,5 +250,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .scroll-progress-button,
+  .scroll-progress-ring-fill,
+  .nav-section-link::after {
+    transition: none !important;
   }
 }

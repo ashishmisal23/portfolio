@@ -6,14 +6,14 @@ import { personalInfo, summary } from "@/data/portfolioData";
 
 const About = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "0px" });
 
   return (
     <section id="about" className="section-padding bg-card/30" ref={ref}>
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-5xl"
         >
@@ -25,7 +25,7 @@ const About = () => {
           <div className="mb-12 grid gap-6 md:grid-cols-3">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               className="rounded-2xl border border-border bg-card p-6 shadow-sm"
             >
@@ -38,7 +38,7 @@ const About = () => {
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="rounded-2xl border border-border bg-card p-6 shadow-sm"
             >
@@ -51,7 +51,7 @@ const About = () => {
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.5, delay: 0.3 }}
               className="rounded-2xl border border-border bg-card p-6 shadow-sm"
             >
@@ -65,7 +65,7 @@ const About = () => {
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.5, delay: 0.4 }}
             className="rounded-3xl border border-border bg-card p-8 shadow-sm"
           >

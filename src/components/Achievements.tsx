@@ -1,5 +1,6 @@
 import { ArrowUpRight, Award, MapPin, Trophy } from "lucide-react";
 import { achievements } from "@/data/portfolioData";
+import { StaggerItem } from "@/components/animations/ScrollReveal";
 
 const Achievements = () => (
   <section id="achievements" className="section-padding bg-card/30">
@@ -11,7 +12,8 @@ const Achievements = () => (
       </div>
       <div className="grid gap-5 lg:grid-cols-3">
         {achievements.map((item, index) => (
-          <article key={item.id} className={`flex flex-col rounded-3xl border bg-card p-6 shadow-sm ${index === 0 ? "border-primary/40 lg:-translate-y-2" : "border-border"}`}>
+          <StaggerItem key={item.id} delay={index * 0.09} className="h-full">
+          <article className={`flex h-full flex-col rounded-3xl border bg-card p-6 shadow-sm ${index === 0 ? "border-primary/40 lg:-translate-y-2" : "border-border"}`}>
             {item.image && <img src={item.image} alt={`${item.title} recognition`} loading="lazy" className="mb-5 aspect-[16/9] w-full rounded-2xl object-cover" />}
             <div className="mb-5 flex items-center justify-between"><div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">{index === 0 ? <Award size={22} /> : <Trophy size={21} />}</div><span className="rounded-full border border-border bg-secondary px-3 py-1 text-[11px] font-medium uppercase tracking-wide">{item.category}</span></div>
             <p className="text-sm font-semibold text-primary">{item.organization}</p>
@@ -22,6 +24,7 @@ const Achievements = () => (
             {item.highlights && <ul className="mt-4 space-y-2">{item.highlights.map((highlight) => <li key={highlight} className="flex gap-2 text-sm text-muted-foreground"><span aria-hidden="true" className="text-primary">•</span>{highlight}</li>)}</ul>}
             <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-semibold text-primary">{item.ctaLabel}<ArrowUpRight size={16} /></a>
           </article>
+          </StaggerItem>
         ))}
       </div>
     </div>

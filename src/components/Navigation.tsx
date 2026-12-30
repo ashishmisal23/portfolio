@@ -2,10 +2,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navLinks, personalInfo } from "@/data/portfolioData";
+import { useActiveSection } from "@/hooks/useActiveSection";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const activeSection = useActiveSection();
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("portfolio-theme");
@@ -35,7 +37,8 @@ const Navigation = () => {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-primary"
+              aria-current={activeSection === link.href.slice(1) ? "location" : undefined}
+              className={`nav-section-link text-sm font-medium transition-colors duration-200 hover:text-primary ${activeSection === link.href.slice(1) ? "is-active text-primary" : "text-muted-foreground"}`}
             >
               {link.label}
             </a>
@@ -78,7 +81,8 @@ const Navigation = () => {
                   <a
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="block rounded-xl px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+                    aria-current={activeSection === link.href.slice(1) ? "location" : undefined}
+                    className={`block rounded-xl px-3 py-3 text-sm font-medium transition-colors hover:bg-secondary hover:text-primary ${activeSection === link.href.slice(1) ? "bg-secondary text-primary" : "text-muted-foreground"}`}
                   >
                     {link.label}
                   </a>
