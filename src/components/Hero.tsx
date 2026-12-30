@@ -1,10 +1,11 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { brandStatement, personalInfo } from "@/data/portfolioData";
 import { Button } from "@/components/ui/button";
 import headshot from "@/assets/headshot-optimized.jpg";
 
 const Hero = () => {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <section id="home" className="relative overflow-hidden section-padding pt-32">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.12),transparent_35%),linear-gradient(135deg,rgba(15,23,42,0.92),rgba(2,6,23,1))]" />
@@ -14,9 +15,9 @@ const Hero = () => {
       <div className="container relative mx-auto z-10">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
             className="max-w-2xl"
           >
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-primary">
@@ -86,9 +87,9 @@ const Hero = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.6, delay: prefersReducedMotion ? 0 : 0.1 }}
             className="relative mx-auto w-full max-w-md"
           >
             <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-r from-primary/20 via-cyan-400/10 to-transparent blur-2xl" />
@@ -110,9 +111,9 @@ const Hero = () => {
         </div>
 
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.5, delay: prefersReducedMotion ? 0 : 0.8 }}
           className="mt-12 flex justify-center"
         >
           <a href="#about" className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card/70 text-slate-200 transition-colors hover:border-primary hover:text-primary" aria-label="Scroll to about section">

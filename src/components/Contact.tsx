@@ -23,7 +23,7 @@ const initialValues: FormValues = {
 
 const Contact = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "0px" });
   const [form, setForm] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
   const [status, setStatus] = useState("");
@@ -88,7 +88,7 @@ const Contact = () => {
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.6 }}
         >
           <div className="mb-12 text-center">
@@ -99,7 +99,7 @@ const Contact = () => {
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.95fr_1.05fr]">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="rounded-3xl border border-border bg-card p-8 shadow-sm"
             >
@@ -151,7 +151,7 @@ const Contact = () => {
 
             <motion.div
               initial={{ opacity: 0, x: 30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
               transition={{ duration: 0.5, delay: 0.3 }}
               className="rounded-3xl border border-border bg-card p-8 shadow-sm"
             >

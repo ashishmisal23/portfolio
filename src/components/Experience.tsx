@@ -5,14 +5,14 @@ import { experience } from "@/data/portfolioData";
 
 const Experience = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "0px" });
 
   return (
     <section id="experience" className="section-padding bg-card/30" ref={ref}>
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.6 }}
         >
           <div className="mb-8 text-center">
@@ -36,7 +36,7 @@ const Experience = () => {
                     opacity: 0,
                     x: index % 2 === 0 ? -25 : 25,
                   }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
+                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: index % 2 === 0 ? -25 : 25 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className={`relative pl-10 md:pl-0 ${
                     index % 2 === 0
